@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Convex White Phosphor Screen</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: #010102;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Press Start 2P', monospace;
+  }
+
+  /* Внешний мягкий свет от экрана, растворяющийся в темноте */
+  .ambient-glow {
+    position: absolute;
+    width: min(92vw, 1220px);
+    aspect-ratio: 16 / 9;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(220, 238, 255, 0.14) 0%, rgba(220, 238, 255, 0.04) 45%, rgba(0, 0, 0, 0) 75%);
+    filter: blur(65px);
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+    z-index: 0;
+  }
+
+  /* Вытянутый контейнер экрана с максимально размытым краем */
+  .screen-wrapper {
+    position: relative;
+    width: min(84vw, 1080px);
+    aspect-ratio: 16 / 9;
+    border-radius: 42px;
+    overflow: hidden;
+    background: #010102;
+    cursor: text;
+    z-index: 1;
+    /* Никакой четкой рамки — только мягкий диффузный переход в свет */
+    box-shadow: 
+      0 0 70px rgba(220, 238, 255, 0.14),
+      inset 0 0 65px rgba(1, 1, 2, 0.98);
+    transition: box-shadow 0.12s ease;
+  }
+
+  /* WebGL канвас с 3D искажением */
+  #glcanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Стеклянный блик и плавное растворение краев в фон страницы */
+  .glass-reflection {
+    position: absolute;
+    inset: -2px;
+    pointer-events: none;
+    border-radius: 42px;
+    background: 
+      radial-gradient(ellipse at 28% 22%, rgba(255, 255, 255, 0.045) 0%, rgba(255, 255, 255, 0.01) 30%, transparent 60%),
+      radial-gradient(ellipse at center, transparent 52%, rgba(1, 1, 2, 0.85) 84%, #010102 100%);
+    box-shadow: inset 0 0 50px 18px #010102;
+  }
+
+  /* Скрытый input для перехвата ввода */
+  #hidden-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+  <div class="ambient-glow" id="ambient"></div>
+
+  <div class="screen-wrapper" id="screen-wrapper">
+    <canvas id="glcanvas"></canvas>
+    <div class="glass-reflection"></div>
+  </div>
+
+  <input type="text" id="hidden-input" autocomplete="off" autofocus />
+
+  <script src="script.js"></script>
+</body>
+</html>
